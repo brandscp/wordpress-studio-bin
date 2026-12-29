@@ -1,0 +1,6 @@
+# Local sources and makepkg outputs
+*.deb
+*.deb.part
+*.pkg.tar.*
+src/
+pkg/
