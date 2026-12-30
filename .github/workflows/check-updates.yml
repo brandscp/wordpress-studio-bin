@@ -1,0 +1,16 @@
+# A failed scheduled check signals a release change or CDN error.
+name: Check Studio release
+on:
+  schedule:
+    - cron: '17 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ./update.sh --check

@@ -1,6 +1,23 @@
-# Local sources and makepkg outputs
+# Downloads and makepkg build outputs
 *.deb
-*.deb.part
+*.part
+*.pkg.tar
 *.pkg.tar.*
-src/
-pkg/
+*.src.tar
+*.src.tar.*
+*.log
+/src/
+/pkg/
+
+# Local credentials, tooling and backups
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.*
+!.env.example
+/backups/
+*.bak
+*.sqlite*
+*.sql
+*.sql.gz

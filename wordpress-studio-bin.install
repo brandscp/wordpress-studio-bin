@@ -1,0 +1,10 @@
+# Match Studio's Debian postinst for custom domains on ports 80 and 443.
+post_install() {
+    setcap cap_net_bind_service=ep /usr/lib/studio/resources/bin/node || {
+        echo 'Warning: Studio custom domains may fail to bind to ports 80 and 443.' >&2
+    }
+}
+
+post_upgrade() {
+    post_install
+}
